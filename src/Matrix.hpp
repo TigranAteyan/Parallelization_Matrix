@@ -36,7 +36,6 @@ private:
         }
     };
 
-    // ------------ Параллельные воркеры -------------
     static int cpu_count() {
 #ifdef _GNU_SOURCE
         long n = sysconf(_SC_NPROCESSORS_ONLN);
@@ -207,7 +206,6 @@ public:
         --this->cols;
     }
 
-    // ---- Параллельное сложение ----
     Matrix operator+(const Matrix& other) const {
         if (this->rows != other.rows || this->cols != other.cols)
             throw std::invalid_argument("Matrix sizes must be equal");
@@ -236,7 +234,6 @@ public:
         return result;
     }
 
-    // ---- Параллельное умножение ----
     Matrix operator*(const Matrix& other) const {
         if (this->cols != other.rows)
             throw std::invalid_argument("Matrix sizes not suitable for multiplication");
